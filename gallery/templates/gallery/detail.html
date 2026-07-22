@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>{{ photo.title }} | SnapX Lite</title>
+
+    <style>
+        body {
+            .btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    background: white;
+    color: #333;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.delete {
+    background: #ff5c5c;
+    color: white;
+}
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .photo-card {
+            background: #222;
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 20px;
+        }
+
+        img {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        p {
+            font-size: 18px;
+            color: #ddd;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 12px 25px;
+            background: white;
+            color: #333;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #ddd;
+        }
+
+        .delete {
+            background: #ff5c5c;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<div class="photo-card">
+
+
+<h1>{{ photo.title }}</h1>
+
+
+<img src="{{ photo.image.url }}" alt="{{ photo.title }}">
+
+<p>
+{{ photo.description }}
+</p>
+
+
+<p>
+👤 Автор: {{ photo.author }}
+</p>
+
+
+<p>
+📂 Категория: {{ photo.category }}
+</p>
+
+
+<p>
+📅 Добавлено: {{ photo.created_at }}
+</p>
+
+<a class="btn" href="{% url 'edit_photo' photo.id %}">
+    ✏️ Редактировать
+</a>
+
+
+<a class="btn delete" href="{% url 'delete_photo' photo.id %}">
+    🗑️ Удалить
+</a>
+
+
+<br><br>
+
+
+<a class="btn" href="/">
+    ← Назад в галерею
+</a>
+
+<br>
+
+</div>
+
+</div>
+
+
+</body>
+
+</html>

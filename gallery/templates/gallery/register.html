@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+
+<meta charset="UTF-8">
+
+<title>Регистрация</title>
+
+<style>
+
+body{
+background:#111;
+color:white;
+font-family:Arial;
+text-align:center;
+}
+
+form{
+
+width:400px;
+
+margin:50px auto;
+
+background:#222;
+
+padding:30px;
+
+border-radius:20px;
+
+}
+
+button{
+
+padding:10px 20px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+}
+
+input{
+
+width:95%;
+
+padding:10px;
+
+margin:10px;
+
+}
+
+a{
+
+color:white;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Регистрация</h1>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button type="submit">
+
+Создать аккаунт
+
+</button>
+
+</form>
+
+<p>
+
+Уже есть аккаунт?
+
+<a href="{% url 'login' %}">
+
+Войти
+
+</a>
+
+</p>
+
+</body>
+</html>

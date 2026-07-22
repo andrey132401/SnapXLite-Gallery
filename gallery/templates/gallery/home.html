@@ -1,0 +1,185 @@
+<header>
+    <h1>📷 SnapX Lite</h1>
+
+   <a class="add-btn" href="{% url 'add_photo' %}">
+    Добавить фото
+    </a>
+
+</header>
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SnapX Lite</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            .add-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: white;
+    color: #333;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+    background: #eee;
+}
+        }
+
+        header {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        h1 {
+            font-size: 45px;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: #222;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .info {
+            padding: 15px;
+        }
+
+        .top-menu{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    gap:15px;
+    padding:20px 40px;
+}
+
+.menu-btn{
+    background:white;
+    color:#111;
+    padding:10px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.menu-btn:hover{
+    background:#ddd;
+}
+
+.top-menu span{
+    color:white;
+    font-weight:bold;
+    margin-right:10px;
+}   
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+    <h1>📷 SnapX Lite</h1>
+    <p>Галерея вдохновения</p>
+</header>
+
+
+<div class="container">
+
+<h2>Последние фотографии</h2>
+
+
+<div class="gallery">
+
+
+{% for photo in photos %}
+
+<a href="{% url 'photo_detail' photo.id %}" style="text-decoration:none; color:white;">
+
+<div class="card">
+
+<img src="{{ photo.image.url }}" alt="{{ photo.title }}">
+
+<div class="info">
+
+<h3>{{ photo.title }}</h3>
+
+<p>{{ photo.description }}</p>
+
+<p>Автор: {{ photo.author }}</p>
+
+</div>
+
+</div>
+
+</a>
+
+{% empty %}
+
+<h3>Пока фотографий нет 😢</h3>
+
+{% endfor %}
+
+
+</div>
+
+
+</div>
+
+
+</body>
+<div class="top-menu">
+
+    {% if user.is_authenticated %}
+
+<p>👋 Привет, {{ user.username }}</p>
+
+<form action="{% url 'logout' %}" method="post">
+    {% csrf_token %}
+    <button type="submit" class="logout-btn">Выйти</button>
+</form>
+
+{% else %}
+
+<a href="{% url 'login' %}">Войти</a>
+<a href="{% url 'register' %}">Регистрация</a>
+
+{% endif %}
+</div>

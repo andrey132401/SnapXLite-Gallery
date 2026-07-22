@@ -1,0 +1,140 @@
+from django.shortcuts import render, get_object_or_404
+from .models import Photo
+from django.shortcuts import redirect
+from .forms import PhotoForm
+from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import login_required
+
+
+def home(request):
+    photos = Photo.objects.all()
+
+    return render(
+        request,
+        "gallery/home.html",
+        {
+            "photos": photos
+        }
+    )
+
+
+def photo_detail(request, id):
+    photo = get_object_or_404(Photo, id=id)
+
+    return render(
+        request,
+        "gallery/detail.html",
+        {
+            "photo": photo
+        }
+    )
+
+@login_required
+def add_photo(request):
+
+    if request.method == "POST":
+
+        form = PhotoForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+
+            photo = form.save(commit=False)
+
+            photo.author = request.user
+
+            photo.save()
+
+            return redirect('home')
+
+
+    else:
+
+        form = PhotoForm()
+
+
+    return render(
+        request,
+        "gallery/add_photo.html",
+        {
+            "form": form
+        }
+    )
+
+def edit_photo(request, id):
+
+    photo = get_object_or_404(Photo, id=id)
+
+    if request.method == "POST":
+
+        form = PhotoForm(
+            request.POST,
+            request.FILES,
+            instance=photo
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                'photo_detail',
+                id=photo.id
+            )
+
+    else:
+        form = PhotoForm(instance=photo)
+
+
+    return render(
+        request,
+        "gallery/edit_photo.html",
+        {
+            "form": form
+        }
+    )
+
+def delete_photo(request, id):
+
+    photo = get_object_or_404(Photo, id=id)
+
+    photo.delete()
+
+    return redirect('home')
+
+def delete_photo(request, id):
+    photo = get_object_or_404(Photo, id=id)
+
+    if request.method == "POST":
+        photo.delete()
+        return redirect("home")
+
+    return render(request, "gallery/delete_photo.html", {
+        "photo": photo
+    })
+
+def register(request):
+
+    if request.method == "POST":
+
+        form = UserCreationForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect("login")
+
+    else:
+
+        form = UserCreationForm()
+
+    return render(
+        request,
+        "gallery/register.html",
+        {
+            "form": form
+        }
+    )

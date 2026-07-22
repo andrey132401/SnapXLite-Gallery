@@ -1,0 +1,21 @@
+<body>
+
+<h1>✏️ Редактирование фото</h1>
+
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Сохранить
+    </button>
+
+</form>
+
+
+</body>
+
+</html>
