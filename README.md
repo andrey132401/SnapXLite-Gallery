@@ -1,10 +1,10 @@
-# SnapXLite Gallery
+# Gallery of Serenity
 
 Веб-приложение галереи фотографий, разработанное на Django.
 
 ## Описание проекта
 
-SnapXLite Gallery — это сайт для хранения и управления фотографиями.
+Gallery of Serenity — это сайт для хранения и управления фотографиями.
 Пользователи могут создавать аккаунты, добавлять свои фотографии, редактировать и удалять их, а также просматривать фотографии других пользователей.
 
 ## Функционал
@@ -31,7 +31,7 @@ SnapXLite Gallery — это сайт для хранения и управле�
 ## Структура проекта
 
 ```
-SnapXLite-Gallery/
+Gallery of Serenity/
 │
 ├── config/
 │   ├── settings.py
@@ -55,13 +55,13 @@ SnapXLite-Gallery/
 ### 1. Клонирование репозитория
 
 ```bash
-git clone https://github.com/andrey132401/SnapXLite-Gallery.git
+git clone https://github.com/andrey132401/Gallery of Serenity.git
 ```
 
 ### 2. Переход в папку проекта
 
 ```bash
-cd SnapXLite-Gallery
+cd Gallery of Serenity
 ```
 
 ### 3. Создание виртуального окружения

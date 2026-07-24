@@ -5,6 +5,7 @@ from .forms import PhotoForm
 from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.decorators import login_required
+from .models import Category
 
 
 def home(request):
@@ -32,6 +33,9 @@ def photo_detail(request, id):
 
 @login_required
 def add_photo(request):
+
+    if Category.objects.count() == 0:
+        return render(request, "gallery/no_categories.html")
 
     if request.method == "POST":
 
