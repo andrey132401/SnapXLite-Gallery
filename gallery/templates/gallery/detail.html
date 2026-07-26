@@ -73,6 +73,10 @@
             background: #ff5c5c;
             color: white;
         }
+        body{
+            background: linear-gradient(135deg, #232526, #414345);
+            min-height:100vh;
+        }
 
     </style>
 
@@ -112,14 +116,15 @@
 📅 Добавлено: {{ photo.created_at }}
 </p>
 
-<a class="btn" href="{% url 'edit_photo' photo.id %}">
-    ✏️ Редактировать
-</a>
+{% if request.user == photo.author %}
+    <a class="btn" href="{% url 'edit_photo' photo.id %}">
+        ✏️ Редактировать
+    </a>
 
-
-<a class="btn delete" href="{% url 'delete_photo' photo.id %}">
-    🗑️ Удалить
-</a>
+    <a class="btn delete" href="{% url 'delete_photo' photo.id %}">
+        🗑️ Удалить
+    </a>
+{% endif %}
 
 
 <br><br>

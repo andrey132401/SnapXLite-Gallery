@@ -80,7 +80,10 @@ def edit_photo(request, pk):
     else:
         form = PhotoForm(instance=photo)
 
-    return render(request, 'gallery/edit_photo.html', {'form': form})
+    return render(request, 'gallery/edit_photo.html', {
+        'form': form,
+        'photo': photo,
+    })
 
 @login_required
 def delete_photo(request, pk):

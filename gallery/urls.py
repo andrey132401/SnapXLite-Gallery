@@ -18,13 +18,12 @@ urlpatterns = [
     ),
 
     path(
-        'photo/<int:id>/edit/',
+        'photo/<int:pk>/edit/',
         views.edit_photo,
-        name='edit_photo'
-    ),
+        name="edit_photo"),
 
     path(
-        'photo/<int:id>/delete/',
+        'photo/<int:pk>/delete/',
         views.delete_photo,
         name='delete_photo'
     ),
