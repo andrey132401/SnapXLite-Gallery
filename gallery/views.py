@@ -75,7 +75,7 @@ def edit_photo(request, pk):
 
         if form.is_valid():
             form.save()
-            return redirect('gallery')
+            return redirect('home')
 
     else:
         form = PhotoForm(instance=photo)
